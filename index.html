@@ -32,6 +32,7 @@ img.ch { display: block; pointer-events: none; user-select: none; height: auto; 
 .hero h1 { font-weight: 400; font-size: var(--fs-title); margin: 0; line-height: 1.2; }
 .hero h1 .dot { color: var(--accent); }
 .hero p { margin: 0; color: var(--muted); }
+.hero p.kn-alert { display: inline-block; margin-top: 4px; background: #FFE3E3; color: #b23a3e; border: 1px solid #F6CFCF; border-radius: 999px; padding: 2px 12px; font-size: var(--fs-cap); }
 .today { display: inline-block; background: var(--accent); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: var(--fs-cap); margin-left: 8px; vertical-align: middle; }
 .hero img.ch { width: 78px; flex: none; margin: -4px 0 -10px; transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: no-preference) {
@@ -188,6 +189,7 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-cap); padd
     <div class="hero-text">
       <h1>꼬꼬마 생활<span class="dot">.</span><span class="today" id="date"></span></h1>
       <p id="takeaway" hidden></p>
+      <p class="kn-alert" id="kn-alert" hidden></p>
     </div>
     <img class="ch" src="img/dance.webp" alt="">
   </header>
@@ -471,7 +473,27 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-cap); padd
     ['add-btn', 'poop-btn'].forEach((id) => { $(id).disabled = !ready; $(id).title = ready ? '' : '저장 창구 연결 전이에요'; });
   }
 
+  // 키즈노트 자동 갱신 상태: 로그인이 풀렸거나, 마지막 예약 갱신(평일 10시·16시)을 놓쳤으면 표시
+  function renderKidsnote() {
+    const k = DATA.kidsnote; const el = $('kn-alert'); if (!k) return;
+    const when = (s) => { const t = new Date(s); const p = new Date(t.getTime() + 9 * 3600e3); return `${p.getUTCMonth() + 1}/${p.getUTCDate()} ${String(p.getUTCHours()).padStart(2, '0')}:${String(p.getUTCMinutes()).padStart(2, '0')}`; };
+    let msg = '';
+    if (k.status === 'login') msg = '🔑 키즈노트 로그인 필요 · 컴퓨터의 Claude 앱 브라우저에서 로그인해 주세요';
+    else {
+      // 지금 기준으로 가장 최근 예약 시각(등원일 10:00/16:00 + 40분 여유)
+      let t = new Date(Date.now() + 9 * 3600e3); let due = null;
+      for (let i = 0; i < 14 && !due; i++) {
+        const d = iso(t); const wd = t.getUTCDay(); const school = wd > 0 && wd < 6 && !HOLIDAYS.has(d);
+        if (school) for (const h of [16, 10]) { const c = Date.parse(`${d}T${String(h).padStart(2, '0')}:40:00+09:00`); if (c <= Date.now()) { due = c - 40 * 60e3; break; } }
+        t = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() - 1, 23, 59));
+      }
+      if (due && Date.parse(k.at) < due - 5 * 60e3) msg = `⚠️ 키즈노트 갱신이 멈췄어요 (마지막 ${when(k.at)}) · 로그인 또는 컴퓨터 켜짐을 확인해 주세요`;
+    }
+    el.textContent = msg; el.hidden = !msg;
+  }
+
   function render() {
+    renderKidsnote();
     renderSupplies();
 
     renderLife();
