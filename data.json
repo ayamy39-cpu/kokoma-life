@@ -3042,6 +3042,10 @@
   {
    "date": "2026-12-02",
    "time": "19:43"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "18:50"
   }
  ],
  "pickupsSince": "2026-09-29",
@@ -3061,6 +3065,6 @@
  "apiUrl": "https://script.google.com/macros/s/AKfycbyCV4xaAy5SwQSQ8QGgEfM3yfEasKU2Sq0oTpsQm8GToVPnZ_Xha4lrl2jEPFAk8UsZ1g/exec",
  "kidsnote": {
   "status": "ok",
-  "at": "2026-12-03T16:04:50+09:00"
+  "at": "2026-12-04T10:03:50+09:00"
  }
 }
