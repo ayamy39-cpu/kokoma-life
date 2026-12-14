@@ -263,7 +263,7 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-cap); padd
         <h3>이번 달 늦은 하원 목록</h3>
         <p class="note">완료 = 실제 늦은 하원 · 계획 = 아직 전 · 지난 계획인데 알림이 없으면 <b>계획 → 완료</b>를 눌러 주세요 (가족 모두에게 보여요)</p>
         <p class="msg" id="hawon-msg" hidden></p>
-        <table><thead><tr><th>계획</th><th style="white-space:nowrap">담당</th><th>실제</th><th class="stc">상태</th></tr></thead><tbody id="hawon-list"></tbody></table>
+        <table><thead><tr><th>일자</th><th style="white-space:nowrap">담당</th><th>하원시간</th><th class="stc">상태</th></tr></thead><tbody id="hawon-list"></tbody></table>
       </div>
     </div>
   </section>
@@ -619,7 +619,7 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-cap); padd
       const m = fixed.has(d) && !(pt && late(pt)) ? myRec({ date: d, kind: '준비물', items: HMARK }) : null;
       if (m) { const x = el('button', 'del', '×'); x.type = 'button'; x.title = '완료 처리 취소'; x.addEventListener('click', () => removeRecord(m, 'hawon-msg')); st.append(x); }
       const actualTxt = pt ? pt : fixed.has(d) ? '가족 확인' : '-';
-      tr.append(el('td', 'date', md(d) + ' ' + (r ? r.start.slice(11, 16) : '-')), el('td', 'date', who), el('td', 'date', actualTxt), st);
+      tr.append(el('td', 'date', md(d)), el('td', 'date', who), el('td', 'date', actualTxt), st);
       hl.append(tr);
     });
 
