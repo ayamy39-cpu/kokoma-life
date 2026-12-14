@@ -2598,6 +2598,10 @@
   {
    "date": "2026-12-07",
    "done": true
+  },
+  {
+   "date": "2026-12-14",
+   "done": false
   }
  ],
  "requests": [
@@ -2707,6 +2711,11 @@
    "date": "2026-12-10",
    "items": "체육복 입히기",
    "from": "2026-12-09 알림장"
+  },
+  {
+   "date": "2026-12-15",
+   "items": "기저귀",
+   "from": "2026-12-14 알림장"
   }
  ],
  "med": [
@@ -2892,7 +2901,7 @@
   },
   {
    "date": "2026-12-14",
-   "status": "요청"
+   "status": "완료"
   }
  ],
  "sources": [
@@ -3117,6 +3126,6 @@
  "apiUrl": "https://script.google.com/macros/s/AKfycbyCV4xaAy5SwQSQ8QGgEfM3yfEasKU2Sq0oTpsQm8GToVPnZ_Xha4lrl2jEPFAk8UsZ1g/exec",
  "kidsnote": {
   "status": "ok",
-  "at": "2026-12-14T10:58:59+09:00"
+  "at": "2026-12-14T16:04:02+09:00"
  }
 }
