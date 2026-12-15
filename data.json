@@ -2607,6 +2607,10 @@
   {
    "date": "2026-12-14",
    "done": false
+  },
+  {
+   "date": "2026-12-15",
+   "done": true
   }
  ],
  "requests": [
@@ -3112,6 +3116,10 @@
   {
    "date": "2026-12-10",
    "time": "18:28"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "18:49"
   }
  ],
  "pickupsSince": "2026-09-29",
@@ -3131,6 +3139,6 @@
  "apiUrl": "https://script.google.com/macros/s/AKfycbyCV4xaAy5SwQSQ8QGgEfM3yfEasKU2Sq0oTpsQm8GToVPnZ_Xha4lrl2jEPFAk8UsZ1g/exec",
  "kidsnote": {
   "status": "ok",
-  "at": "2026-12-14T16:04:02+09:00"
+  "at": "2026-12-15T16:04:19+09:00"
  }
 }
