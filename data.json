@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T18:42:13+09:00",
+ "updatedAt": "2026-12-15T14:42:01+09:00",
  "plan": [
   {
    "date": "2026-10-05",
@@ -1985,6 +1985,11 @@
   {
    "id": "75gjap35c5im4b9ocli68b9k69hjab9p6di3cbb670s68p3661hm6e9i6k",
    "start": "2026-12-07T19:40:00+09:00",
+   "title": "(하원) 지형"
+  },
+  {
+   "id": "6kr3icpj64p6ab9oc8p30b9k69i32b9p6gs66bb3coq68dpm6oo34dpi6c",
+   "start": "2026-12-15T19:40:00+09:00",
    "title": "(하원) 지형"
   }
  ],
