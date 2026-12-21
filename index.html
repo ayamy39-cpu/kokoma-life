@@ -605,7 +605,9 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-cap); padd
   const isOffDay = (d) => { const t = new Date(d + 'T00:00:00Z'); return [0, 6].includes(t.getUTCDay()) || HOLIDAYS.has(d) || ((DATA && DATA.plan) || []).some((p) => p.date === d && p.kind === '휴원'); };
   // 한 날짜의 식사 목록: 어린이집 식단 + 가족 기록, 구분 순서대로
   function mealsOf(d) {
-    const out = (DATA.meals || []).filter((r) => r.date === d).map((r) => ({ slot: r.slot, menu: r.menu, fam: false }));
+    // 주말에는 어린이집에 가지 않으므로 어린이집 식단(토요일 칸)은 보여 주지 않는다
+    const wd = new Date(d + 'T00:00:00Z').getUTCDay();
+    const out = (wd === 0 || wd === 6 ? [] : (DATA.meals || []).filter((r) => r.date === d)).map((r) => ({ slot: r.slot, menu: r.menu, fam: false }));
     manual('식단').filter((r) => r.date === d).forEach((r) => { const p = parseMeal(r.items); if (p) out.push({ slot: p.slot, menu: p.menu, fam: true, rec: r }); });
     return out.sort((a, b) => (SLOTMAP[a.slot]?.o ?? 9) - (SLOTMAP[b.slot]?.o ?? 9));
   }
@@ -653,12 +655,11 @@ footer { text-align: center; color: var(--muted); font-size: var(--fs-cap); padd
     const all = Object.fromEntries(days.map((d) => [d, mealsOf(d)]));
     const body = $('week-body'); body.replaceChildren();
     SLOTS.forEach(([n]) => {
-      if (!days.some((d) => all[d].some((r) => r.slot === n))) return;
       const tr = el('tr'); const sc = el('td', 'sl'); sc.append(slotTag(n)); tr.append(sc);
       days.forEach((d) => {
         const td = el('td', d === today ? 'today-col' : null);
         const rs = all[d].filter((r) => r.slot === n);
-        if (!rs.length) td.append(el('span', 'muted', isOffDay(d) && !(DATA.meals || []).some((m) => m.date === d) ? '' : '-'));
+        if (!rs.length) td.append(el('span', 'muted', '-'));
         rs.forEach((r) => { const s = el('span', r.fam ? 'fam' : null, r.menu); if (r.fam) s.append(el('span', 'tag mine', '가족')); td.append(s); });
         tr.append(td);
       });
