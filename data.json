@@ -2633,6 +2633,10 @@
   {
    "date": "2026-12-18",
    "done": false
+  },
+  {
+   "date": "2026-12-21",
+   "done": false
   }
  ],
  "requests": [
@@ -2747,6 +2751,11 @@
    "date": "2026-12-15",
    "items": "기저귀",
    "from": "2026-12-14 알림장"
+  },
+  {
+   "date": "2026-12-22",
+   "items": "편안한 복장",
+   "from": "2026-12-21 알림장"
   }
  ],
  "med": [
@@ -2936,7 +2945,7 @@
   },
   {
    "date": "2026-12-21",
-   "status": "요청"
+   "status": "완료"
   }
  ],
  "sources": [
@@ -3185,6 +3194,6 @@
  "apiUrl": "https://script.google.com/macros/s/AKfycbyCV4xaAy5SwQSQ8QGgEfM3yfEasKU2Sq0oTpsQm8GToVPnZ_Xha4lrl2jEPFAk8UsZ1g/exec",
  "kidsnote": {
   "status": "ok",
-  "at": "2026-12-21T11:56:28+09:00"
+  "at": "2026-12-21T16:09:11+09:00"
  }
 }
