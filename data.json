@@ -2629,6 +2629,10 @@
   {
    "date": "2026-12-17",
    "done": false
+  },
+  {
+   "date": "2026-12-18",
+   "done": false
   }
  ],
  "requests": [
@@ -2929,6 +2933,10 @@
   {
    "date": "2026-12-14",
    "status": "완료"
+  },
+  {
+   "date": "2026-12-21",
+   "status": "요청"
   }
  ],
  "sources": [
@@ -3150,6 +3158,14 @@
   {
    "date": "2026-12-17",
    "time": "19:44"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "18:29"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "07:53"
   }
  ],
  "pickupsSince": "2026-09-29",
@@ -3169,6 +3185,6 @@
  "apiUrl": "https://script.google.com/macros/s/AKfycbyCV4xaAy5SwQSQ8QGgEfM3yfEasKU2Sq0oTpsQm8GToVPnZ_Xha4lrl2jEPFAk8UsZ1g/exec",
  "kidsnote": {
   "status": "ok",
-  "at": "2026-12-18T10:09:06+09:00"
+  "at": "2026-12-21T11:56:28+09:00"
  }
 }
