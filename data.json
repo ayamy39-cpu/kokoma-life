@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T18:42:02+09:00",
+ "updatedAt": "2026-12-22T14:42:12+09:00",
  "plan": [
   {
    "date": "2026-10-05",
@@ -2001,6 +2001,11 @@
    "id": "cphm8cb26spjcb9m6oqjab9kcop3cb9o6ooj2b9l70r36oj56ti30phkco",
    "start": "2026-12-17T19:40:00+09:00",
    "title": "(하원) 지형"
+  },
+  {
+   "id": "70q3eohn64p32b9h6lh34b9kcdh32bb164r3gb9k68q68oj175h38chk6g",
+   "start": "2026-12-22T19:40:00+09:00",
+   "title": "(하원) 현영"
   }
  ],
  "activities": [
